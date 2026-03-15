@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 15% 7%;
+    --foreground: 40 20% 95%;
+    --card: 220 15% 10%;
+    --card-foreground: 40 20% 95%;
+    --popover: 220 15% 10%;
+    --popover-foreground: 40 20% 95%;
+    --primary: 30 55% 58%;
+    --primary-foreground: 220 15% 8%;
+    --secondary: 220 12% 14%;
+    --secondary-foreground: 40 20% 95%;
+    --muted: 220 12% 14%;
+    --muted-foreground: 40 10% 60%;
+    --accent: 30 55% 58%;
+    --accent-foreground: 220 15% 8%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 95%;
+    --border: 220 10% 18%;
+    --input: 220 10% 18%;
+    --ring: 30 55% 58%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Serene background */
+body {
+  background: 
+    radial-gradient(ellipse at 20% 20%, rgba(59, 46, 33, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(45, 35, 28, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(35, 28, 22, 0.1) 0%, transparent 70%),
+    linear-gradient(180deg, hsl(var(--background)) 0%, hsl(220 15% 5%) 100%);
+  min-height: 100vh;
+}
+
+/* Subtle grain texture */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.02;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Glassmorphism */
+.glass {
+  @apply bg-card/60 backdrop-blur-md border border-border/50;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.glass:hover {
+  @apply bg-card/80 border-primary/30;
+}
+
+/* Card improvements */
+.card-serenity {
+  @apply bg-card/50 backdrop-blur-sm border border-border/30;
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.02);
+  transition: all 0.3s ease;
+}
+
+.card-serenity:hover {
+  @apply border-primary/30;
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.25),
+    0 0 20px rgba(212, 165, 116, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+/* Input improvements */
+.input-serenity {
+  @apply bg-background/50 border-border/50;
+  transition: all 0.2s ease;
+}
+
+.input-serenity:focus {
+  @apply border-primary/50;
+  box-shadow: 0 0 0 1px rgba(212, 165, 116, 0.2);
+}
+
+/* Button glow */
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-glow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-glow:hover::before {
+  left: 100%;
+}
+
+/* Subtle animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* Philosophy colors */
+.stoic-border { border-left-color: #78716c; }
+.taoist-border { border-left-color: #65a30d; }
+.samurai-border { border-left-color: #dc2626; }
+.existential-border { border-left-color: #ea580c; }
+.jungian-border { border-left-color: #9333ea; }
