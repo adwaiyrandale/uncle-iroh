@@ -5,7 +5,6 @@ A multi-agent AI system that simulates a council of philosophers debating life's
 ![Python](https://img.shields.io/badge/python-3.11+-blue)
 ![Next.js](https://img.shields.io/badge/next.js-14-black)
 ![Status](https://img.shields.io/badge/status-active-green)
-![License](https://img.shields.io/badge/license-MIT-yellow)
 
 ## Features
 
@@ -15,7 +14,7 @@ A multi-agent AI system that simulates a council of philosophers debating life's
 - **Moderator Analysis**: Identifies consensus and disagreements
 - **Iroh Synthesis**: Final advice in Uncle Iroh's wise, mentor voice
 - **Two Modes**: Advice (final answer) or Debate (see full discussion)
-- **EPUB Ingestion**: Add books to each philosophy's knowledge base
+- **Book Library**: EPUB upload is exposed in the UI and API, but ingestion is blocked in the default setup (see [Library](#library))
 
 ## Architecture
 
@@ -24,7 +23,7 @@ User Question
         ↓
 Theme Classification (relationships, discipline, purpose, etc.)
         ↓
-Philosophy-Specific Retrieval
+Placeholder Passages by Philosophy
         ↓
 Initial Positions from 5 Philosophers
         ↓
@@ -59,7 +58,7 @@ Final Response
 ### Installation
 
 ```bash
-# Clone and setup
+git clone https://github.com/adwaiyrandale/uncle-iroh.git
 cd uncle-iroh
 
 # Backend
@@ -113,7 +112,11 @@ Watch the full debate:
 
 ### Library
 
-Add books to each philosophy's knowledge base.
+EPUB upload cannot complete with the pinned dependencies. The
+[embedder](backend/services/embedder.py) calls `client.embeddings.create`,
+which the [Anthropic Python client pinned to 0.18.0](https://github.com/anthropics/anthropic-sdk-python/blob/v0.18.0/src/anthropic/_client.py)
+does not expose. The council currently uses placeholder passages rather than
+retrieving from uploaded books.
 
 ## API Endpoints
 
@@ -128,7 +131,7 @@ Add books to each philosophy's knowledge base.
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | `/api/books` | Upload EPUB |
+| POST | `/api/books` | Upload EPUB (ingestion blocked; see [Library](#library)) |
 | GET | `/api/books` | List books |
 | DELETE | `/api/books/{id}` | Delete book |
 
@@ -145,24 +148,14 @@ curl -X POST http://localhost:8000/api/council \
 
 ```
 uncle-iroh/
-├── agents/                    # Philosopher agents
-│   ├── base.py              # Base agent class
-│   ├── stoic_agent.py       # Stoic philosophy
-│   ├── taoist_agent.py      # Taoist philosophy
-│   ├── samurai_agent.py     # Bushido
-│   ├── existential_agent.py # Existentialism
-│   ├── jungian_agent.py    # Jungian psychology
-│   ├── moderator.py         # Debate analyzer
-│   └── iroh_mediator.py    # Final synthesis
-├── retrieval/
-│   └── classifier.py       # Theme classification
-├── graph/
-│   └── council_graph.py    # Orchestration
-├── knowledge/               # Per-philosophy texts
 ├── backend/
-│   ├── api/
-│   │   └── council.py     # Council endpoint
-│   └── services/
+│   ├── main.py              # Backend entry point
+│   ├── agents/              # Philosophers, moderator, and Iroh
+│   ├── api/                 # Council, books, query, and chat routes
+│   ├── graph/               # Council orchestration
+│   ├── retrieval/           # Theme classification
+│   └── services/            # Book ingestion, embeddings, and memory
+├── agents/, graph/, retrieval/ # Top-level counterparts not used by the backend quick start
 ├── frontend/
 │   ├── app/
 │   │   ├── page.tsx       # The Mat (advice)
@@ -195,16 +188,7 @@ QDRANT_PORT=6333
 REDIS_URL=redis://localhost:6379
 ```
 
-## Knowledge Base
-
-Add texts to `knowledge/{philosophy}/`:
-- `knowledge/stoic/` - Meditations, Enchiridion, etc.
-- `knowledge/taoist/` - Tao Te Ching, Zhuangzi
-- `knowledge/samurai/` - Book of Five Rings, Hagakure
-- `knowledge/existential/` - Nietzsche, Camus
-- `knowledge/jungian/` - Jung's works
-
-## Future Enhvements
+## Future Enhancements
 
 - [ ] Reflection mode (follow-up questions)
 - [ ] More philosophers (Buddhist, Confucian)
