@@ -65,12 +65,16 @@ cd uncle-iroh
 cd backend
 cp .env.example .env
 # Edit .env with your ANTHROPIC_API_KEY
-pip install -r requirements.txt
+python -m pip install -r requirements.txt 'httpx<0.28'
 
 # Frontend
 cd ../frontend
 npm install
 ```
+
+The `httpx<0.28` constraint lets the pinned Anthropic 0.18.0 client initialize:
+it passes a `proxies` argument that HTTPX 0.28 removed. This does not fix
+[EPUB ingestion](#library).
 
 ### Running Services
 
